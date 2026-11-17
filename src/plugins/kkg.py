@@ -1,7 +1,10 @@
-from nonebot import on_shell_command
+from arclet.alconna import Alconna
+from nonebot_plugin_alconna import on_alconna
 
 matches = ("kkg", "看看狗")
-matcher = on_shell_command(matches)
+matcher = on_alconna(
+    Alconna(matches),
+)
 
 
 @matcher.handle()
