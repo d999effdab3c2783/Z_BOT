@@ -1,3 +1,5 @@
+from sys import exit
+
 from nonebot import on_fullmatch
 from nonebot.adapters.qq import Event
 from nonebot.rule import to_me
@@ -15,4 +17,7 @@ async def _(event: Event):
     if not is_owner(event):
         await matcher.finish("Exception: 你是谁 (咬你)")
 
-    await matcher.finish("呜 死掉了")
+    try:
+        await matcher.finish("呜 死掉了")
+    finally:
+        exit(0)
